@@ -1,0 +1,34 @@
+-- ==============================================
+-- LOL HUB | HoneyLua → LOL HUB (Tampilan)
+-- ==============================================
+
+-- Jalankan skrip asli
+task.spawn(function()
+    pcall(function()
+        loadstring(game:HttpGet("https://api.honeylua.com/loader"))()
+    end)
+end)
+
+-- Ganti teks yang tampil di layar jadi LOL HUB
+task.spawn(function()
+    local TARGET = "LOL HUB"
+    local CoreGui = game:GetService("CoreGui")
+
+    for i = 1, 300 do
+        task.wait(0.05)
+        for _, gui in ipairs(CoreGui:GetChildren()) do
+            for _, txt in ipairs(gui:GetDescendants()) do
+                if txt:IsA("TextLabel") or txt:IsA("TextButton") then
+                    local t = string.lower(txt.Text)
+                    if string.find(t, "honeylua") or string.find(t, "honey") or string.find(t, "lua") or string.find(txt.Text, "🌈") then
+                        if #txt.Text < 30 then
+                            txt.Text = TARGET
+                            txt.Font = Enum.Font.GothamBold
+                            txt.TextColor3 = Color3.fromRGB(255, 255, 255)
+                        end
+                    end
+                end
+            end
+        end
+    end
+end)
